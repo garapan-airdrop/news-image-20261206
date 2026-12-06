@@ -5,7 +5,7 @@
 // Run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Output: <out>/entry.png, 1024x1024, byte-identical on every run.
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 
 // ---------------------------------------------------------------- PNG ----
@@ -500,7 +500,6 @@ function buildPage(): Buffer {
 
 function main(): void {
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
-  mkdirSync(outDir, { recursive: true });
   const png = buildPage();
   writeFileSync(`${outDir}/entry.png`, png);
 }
